@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flexbox Landing – Бір бет</title>
+  <meta name="description" content="Flexbox-пен жасалған заманауи бір бет веп парақша." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f1a;       /* Основной фон */
+      --card:#121829;     /* Карточки */
+      --muted:#93a0b4;    /* Текст вторичный */
+      --text:#e8edf7;     /* Текст основной */
+      --brand:#6aa6ff;    /* Акцент */
+      --brand-2:#7df0dd;  /* Второй акцент */
+      --ring: rgba(122, 200, 255, .45);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text); background: radial-gradient(1200px 800px at 80% -20%, rgba(109,164,255,.15), transparent 60%),
+                          radial-gradient(1000px 600px at -10% 0%, rgba(125,240,221,.12), transparent 50%),
+                          var(--bg);
+      line-height:1.6; 
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92%); margin:0 auto}
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter: saturate(1.2) blur(10px); background:linear-gradient(to bottom, rgba(11,15,26,.85), rgba(11,15,26,.55)); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .logo{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .logo-badge{width:34px; height:34px; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:var(--shadow); display:grid; place-items:center; font-weight:800; color:#0b1220}.nav-links{display:flex; gap:24px; align-items:center}
+.nav-links a{opacity:.9; font-weight:600}
+.nav-cta{padding:10px 16px; border-radius:999px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b1220; font-weight:800; box-shadow:var(--shadow)}
+.burger{display:none; width:44px; height:44px; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.1); border-radius:12px; background:rgba(255,255,255,.02)}
+
+/* Mobile menu */
+.mobile{display:none}
+.mobile.open{display:block}
+.mobile a{display:block; padding:14px; border-bottom:1px solid rgba(255,255,255,.06)}
+
+/* Hero */
+.hero{padding:80px 0 40px}
+.hero-inner{display:flex; gap:38px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+.hero h1{font-size:clamp(28px, 6vw, 54px); line-height:1.05; margin:0 0 14px; letter-spacing:.3px}
+.hero p{font-size:clamp(16px, 2.4vw, 20px); color:var(--muted); margin:0 0 26px}
+.cta-row{display:flex; gap:14px; flex-wrap:wrap}
+.btn{padding:14px 18px; border-radius:14px; display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(255,255,255,.15); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); color:var(--text); font-weight:700}
+.btn.primary{background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b1220; border:none}
+.hero-card{flex:1 1 420px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.09); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px}
+.stats{display:flex; gap:18px; flex-wrap:wrap; margin-top:18px}
+.stat{flex:1 1 140px; padding:14px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:rgba(255,255,255,.03)}
+.stat strong{font-size:22px}
+
+/* Feature grid */
+.section{padding:56px 0}
+.section h2{font-size:clamp(24px, 5vw, 36px); margin:0 0 10px}
+.section p.lead{color:var(--muted); margin:0 0 24px}
+.grid{display:flex; flex-wrap:wrap; gap:18px}
+.card{flex:1 1 260px; background:var(--card); border-radius:var(--radius); padding:18px; border:1px solid rgba(255,255,255,.06); box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px}
+.card .icon{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg, rgba(106,166,255,.25), rgba(125,240,221,.2)); border:1px solid rgba(255,255,255,.12)}
+
+/* Showcase bar */
+.showcase{display:flex; gap:14px; flex-wrap:wrap}
+.chip{padding:10px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03); font-weight:600}
+
+/* Pricing */
+.pricing{display:flex; flex-wrap:wrap; gap:18px}
+.price{flex:1 1 290px; padding:20px; border-radius:var(--radius); background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.09); box-shadow:var(--shadow)}
+.price h3{margin:8px 0}
+.price ul{margin:12px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px}
+
+/* Testimonials */
+.testimonials{display:flex; flex-wrap:wrap; gap:18px}
+.quote{flex:1 1 260px; padding:16px; background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); box-shadow:var(--shadow)}
+.avatar{width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg, var(--brand), var(--brand-2)); margin-right:10px}
+
+/* Contact */
+form{display:flex; flex-direction:column; gap:12px}
+input, textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03); color:var(--text)}
+input:focus, textarea:focus{outline:2px solid var(--ring); border-color:transparent}
+
+footer{padding:28px 0; border-top:1px solid rgba(255,255,255,.06); color:var(--muted)}
+
+/* Utilities */
+.row{display:flex; gap:18px; align-items:center}
+.col{display:flex; flex-direction:column}
+.muted{color:var(--muted)}
+.center{text-align:center}
+
+@media (max-width: 860px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .hero-inner{flex-direction:column}
+}
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top">
+        <span class="logo-badge">Fx</span>
+        <span>Flexbox</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Мүмкіндіктер</a>
+        <a href="#pricing">Бағалар</a>
+        <a href="#contact">Байланыс</a>
+        <a class="nav-cta" href="#get">Бастау</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    </div>
+    <div class="container mobile" id="mobileNav">
+      <a href="#features" onclick="toggleMenu()">Мүмкіндіктер</a>
+      <a href="#pricing" onclick="toggleMenu()">Бағалар</a>
+      <a href="#contact" onclick="toggleMenu()">Байланыс</a>
+      <a href="#get" onclick="toggleMenu()">Бастау</a>
+    </div>
+  </header>  <!-- Hero -->  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="col" style="flex:1 1 420px">
+        <div class="showcase" aria-hidden="true" style="margin-bottom:10px">
+          <span class="chip">#flexbox</span>
+          <span class="chip">#responsive</span>
+          <span class="chip">#landing</span>
+        </div>
+        <h1>Заманауи бір бет парақша — таза Flexbox</h1>
+        <p>Жылдам, әдемі және бейімделгіш. Төмендегі секциялар үлгі ретінде берілген: фича торы, пікірлер, бағалар және байланыс формасы.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#get">Қазір бастау</a>
+          <a class="btn" href="#features">Толығырақ</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>100%</strong><div class="muted">Flexbox layout</div></div>
+          <div class="stat"><strong>0</strong><div class="muted">Сыртқы кітапхана</div></div>
+          <div class="stat"><strong>~9KB</strong><div class="muted">Ішкі CSS</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="row" style="margin-bottom:12px">
+          <div class="icon" style="width:48px; height:48px">⚡</div>
+          <div class="col">
+            <strong>Жылдам бастау</strong>
+            <span class="muted">HTML + CSS + JS бір файлда</span>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card" style="gap:6px">
+            <div class="muted">Компонент</div>
+            <strong>Hero</strong>
+            <span class="muted">Тақырып, мәтін, CTA</span>
+          </div>
+          <div class="card" style="gap:6px">
+            <div class="muted">Компонент</div>
+            <strong>Feature Grid</strong>
+            <span class="muted">3–6 карточка</span>
+          </div>
+          <div class="card" style="gap:6px">
+            <div class="muted">Компонент</div>
+            <strong>Pricing</strong>
+            <span class="muted">3 жоспар</span>
+          </div>
+          <div class="card" style="gap:6px">
+            <div class="muted">Компонент</div>
+            <strong>Contact</strong>
+            <span class="muted">Пішін</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Features -->  <section class="section" id="features">
+    <div class="container">
+      <h2>Негізгі мүмкіндіктер</h2>
+      <p class="lead">Барлығы Flexbox арқылы құрастырылған. Қарапайым құрылым, таза код және әдемі визуал.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">🧩</div>
+          <h3>Модульдік</h3>
+          <p class="muted">Секциялық блоктар бір-бірінен тәуелсіз, оңай ауыстырылады.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📱</div>
+          <h3>Responsive</h3>
+          <p class="muted">Мобильден десктопқа дейін бірдей ыңғайлы көрінеді.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⚙️</div>
+          <h3>Таза код</h3>
+          <p class="muted">Қосымша фреймворк жоқ — стандартты HTML/CSS/JS ғана.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🚀</div>
+          <h3>Жылдам жүктелу</h3>
+          <p class="muted">Сыртқы тәуелділіктерсіз, активтер аз және ықшам.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🖱️</div>
+          <h3>Интерактив</h3>
+          <p class="muted">Жеңіл JS: мобильді меню, пішін валидациясы.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎨</div>
+          <h3>Стиль</h3>
+          <p class="muted">Градиенттер, жұмсақ көлеңкелер, дөңгеленген радиустар.</p>
+        </article>
+      </div>
+    </div>
+  </section>  <!-- Testimonials -->  <section class="section">
+    <div class="container">
+      <h2>Пайдаланушылар не дейді?</h2>
+      <div class="testimonials">
+        <div class="quote">
+          <div class="row">
+            <div class="avatar"></div>
+            <div class="col"><strong>Айдос</strong><span class="muted">Frontend оқушысы</span></div>
+          </div>
+          <p>«Осы шаблонмен портфолио сайтымды бір күнде бітірдім. Flexbox түсінікті болды.»</p>
+        </div>
+        <div class="quote">
+          <div class="row">
+            <div class="avatar"></div>
+            <div class="col"><strong>Мария</strong><span class="muted">UX-дизайнер</span></div>
+          </div>
+          <p>«Таза эстетика. Figma-дағы макеттерге тез бейімдеуге болады.»</p>
+        </div>
+        <div class="quote">
+          <div class="row">
+            <div class="avatar"></div>
+            <div class="col"><strong>Еркебұлан</strong><span class="muted">Фрилансер</span></div>
+          </div>
+          <p>«Код ықшам, қажеті ғана бар. Тапсырысқа арнап дереу өзгерте салдым.»</p>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Pricing -->  <section class="section" id="pricing">
+    <div class="container">
+      <h2>Бағалар</h2>
+      <p class="lead">Төмендегі жоспарлардың бірін таңдаңыз немесе өзіңізге бейімдеңіз.</p>
+      <div class="pricing">
+        <div class="price">
+          <span class="chip">Starter</span>
+          <h3>Тегін</h3>
+          <ul>
+            <li>Бір бет шаблон</li>
+            <li>Негізгі стильдер</li>
+            <li>Пайдалы UI блоктары</li>
+          </ul>
+          <div style="margin-top:16px"><a class="btn" href="#get">Таңдау</a></div>
+        </div>
+        <div class="price" style="outline:2px solid var(--ring)">
+          <span class="chip">Pro</span>
+          <h3>₸4 900</h3>
+          <ul>
+            <li>Қосымша секциялар</li>
+            <li>Жеке түстер жиыны</li>
+            <li>Пішін интеграциясы</li>
+          </ul>
+          <div style="margin-top:16px"><a class="btn primary" href="#get">Таңдау</a></div>
+        </div>
+        <div class="price">
+          <span class="chip">Team</span>
+          <h3>₸12 900</h3>
+          <ul>
+            <li>Көпбет құрылым</li>
+            <li>Командалық қолдау</li>
+            <li>Код ревью</li>
+          </ul>
+          <div style="margin-top:16px"><a class="btn" href="#get">Таңдау</a></div>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Contact -->  <section class="section" id="contact">
+    <div class="container">
+      <h2>Байланыс</h2>
+      <p class="lead">Сұрақтарыңыз болса, пішінді толтырыңыз. Жауап береміз.</p>
+      <form id="contactForm" novalidate>
+        <div class="row" style="flex-wrap:wrap">
+          <div style="flex:1 1 280px"><input type="text" name="name" placeholder="Атыңыз" required></div>
+          <div style="flex:1 1 280px"><input type="email" name="email" placeholder="Email" required></div>
+        </div>
+        <textarea name="message" placeholder="Хабыңыз" rows="5" required></textarea>
+        <button class="btn primary" type="submit">Жіберу</button>
+        <p id="formMsg" class="muted" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>  <!-- CTA/Get started -->  <section class="section center" id="get">
+    <div class="container">
+      <h2>Дайынсыз ба?</h2>
+      <p class="lead">Бұл бір бет веп парақшаны жүктеп алып, өз контентіңізбен ауыстырыңыз.</p>
+      <a class="btn primary" href="#top">Үлгіні қолдану</a>
+    </div>
+  </section>  <!-- Footer -->  <footer>
+    <div class="container row" style="justify-content:space-between; flex-wrap:wrap">
+      <span>© <span id="y"></span> Flexbox Landing</span>
+      <div class="row" style="gap:12px">
+        <a class="muted" href="#">Құпиялылық</a>
+        <a class="muted" href="#">Шарттар</a>
+      </div>
+    </div>
+  </footer>  <script>
+    const burger = document.getElementById('burger');
+    const mobile = document.getElementById('mobileNav');
+    function toggleMenu(){ mobile.classList.toggle('open'); }
+    burger.addEventListener('click', toggleMenu);
+
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = (data.get('name')||'').trim();
+      const email = (data.get('email')||'').trim();
+      const message = (data.get('message')||'').trim();
+
+      if(!name || !email || !message){
+        msg.textContent = 'Барлық өрісті толтырыңыз.';
+        return;
+      }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+        msg.textContent = 'Email дұрыс емес.';
+        return;
+      }
+      msg.textContent = 'Жіберілді! Біз жақында хабарласамыз.';
+      form.reset();
+    });
+  </script></body>
+</html>

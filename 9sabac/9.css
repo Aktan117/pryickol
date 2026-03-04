@@ -1,0 +1,89 @@
+.a {
+    padding: 20px;
+    width: 200px;
+    height: 100px;
+    background-color: rgb(255, 0, 0);
+    position: relative;
+    top: 50px;
+    left: 10px;
+}
+
+.b {
+    padding: 20px;
+    width: 200px;
+    height: 100px;
+    background-color: rgb(0, 187, 255);
+    position: relative;
+    top: 500px;
+    left: 10px;
+}
+
+.s {
+    padding: 20px;
+    width: 200px;
+    height: 100px;
+    background-color: rgb(98, 255, 0);
+    position: relative;
+    top: -230px;
+    left: 1000px;
+}
+
+.d {
+    padding: 20px;
+    width: 200px;
+    height: 100px;
+    background-color: gold;
+    position: relative;
+    top: 220px;
+    left: 1000px;
+}
+
+.c {
+    padding: 20px;
+    width: 130px;
+    height: 30px;
+    background-color: rgb(255, 0, 0);
+    position: relative;
+    top: -370px;
+    left: 250px;
+}
+
+.e {
+    padding: 20px;
+    width: 130px;
+    height: 30px;
+    background-color: rgb(0, 187, 255);
+    position: relative;
+    top: -60px;
+    left: 250px; 
+}
+
+.k {
+    padding: 20px;
+    width: 130px;
+    height: 30px;
+    background-color: rgb(98, 255, 0);
+    position: relative;
+    top: -510px;
+    left: 830px;
+}
+
+.g {
+    padding: 20px;
+    width: 130px;
+    height: 30px;
+    background-color: gold;
+    position: relative;
+    top: -200px;
+    left: 830px;
+}
+
+.i {
+    padding: 20px;
+    width: 130px;
+    height: 30px;
+    background-color: rgb(255, 0, 247);
+    position: relative;
+    top: -455px;
+    left: 550px;
+}

@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+.title, .content {
+    font-family: 'Styles', sans-serif;
+}
+
+.title {
+    font-size: 65px;
+    text-align: center;
+}
+
+.content {
+    text-align: center;
+}
+
+.home {
+    display: flex;
+    align-items: center;
+    background: rgb(251,255,0);
+    background: linear-gradient(90deg, rgba(251,255,0,1) 25%, rgba(136,209,18,1) 75%);
+    min-height: 100vh;
+}
+
+.container {
+    align-items: center;
+    margin-left: 180px;
+    margin-right: 100px;
+}
+
+.ebout {
+    background-image: url('../images/pexels-goumbik-574071.jpg');
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
