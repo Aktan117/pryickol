@@ -1,11 +1,9 @@
 function checkAge(age) {
     if (age === "") throw new Error("Жас енгізілген жоқ!");
     if (age < 18) {
-        // Осы жерге 18-ден кіші болса шығатын қателік жазуы
-        throw new Error("Жас тым кіші! Сізге кіруге болмайды."); 
+        throw new Error("Жас тым кіші! Саған кіруге болмайды. 🖕🏿"); 
     }
-    // Осы жерге 18-ден асқанда шығатын сәтті жазу
-    return "Құттықтаймыз! Рұқсат бар ✅"; 
+    return "Құттықтаймыз! сен геисің ✅"; 
 }
 
 function checkAccess() {
@@ -16,17 +14,15 @@ function checkAccess() {
 
     try {
         let result = checkAge(ageInput);
-        
-        // Сәтті болған жағдай
+
         message.innerText = result;
-        message.style.color = "#2ecc71"; // Жасыл түс
-        successSound.play(); // Сәтті дыбыс шығады
+        message.style.color = "#2ecc71";
+        successSound.play();
         
     } catch (error) {
-        // Қате болған жағдай (18-ден кіші немесе бос)
         message.innerText = error.message;
-        message.style.color = "#e74c3c"; // Қызыл түс
-        errorSound.play(); // Қателік дыбысы шығады
+        message.style.color = "#e74c3c";
+        errorSound.play();
         console.error("Қате шықты: ", error.message);
     }
 }
