@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body{
+                font-family: Arial, sans-serif;
+            }
+            .jj{
+                background-color: #f4f4f4;
+                padding: 20px;
+            }
+            .nav{
+                background-color: #333;
+                color: #fff;
+                padding: 10px;
+            }
+            .ul{
+                list-style-type: none;
+                display: flex;
+                justify-content: space-around;
+            }
+            .li{
+                cursor: pointer;
+            }   
+    </style>
+</head>
+<body>
+    <div class="jj">
+        <nav class="nav">
+            <ul class="ul">
+                <li class="li">Aqtan gay</li>
+                <li class="li">Aqtan gay</li>
+                <li class="li">Aqtan gay
+                </li>
+
+
+                
+                
+            </ul>
+        </nav>
+    </div>
+    <script>
+        
+        const liElements = document.querySelectorAll('.nav .ul .li');
+
+        liElements.forEach(li => {
+            li.addEventListener('click', () => {
+                alert(`You gavyy: ${li.textContent}`);
+            });
+        });
+
+    </script>
+</body>
+</html>

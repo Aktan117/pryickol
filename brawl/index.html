@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Brawl: AKTAN Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Lilita One', 'Impact', 'Arial Black', sans-serif; text-transform: uppercase; user-select: none; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #0b0214; }
+
+        /* 👑 BRAWL СТИЛЬДЕГІ МӘТІН ЖИЕГІ */
+        .brawl-stroke {
+            color: #fff;
+            text-shadow: 
+                -3px -3px 0 #000,  3px -3px 0 #000, 
+                -3px  3px 0 #000,  3px  3px 0 #000,
+                -4px  0px 0 #000,  4px  0px 0 #000,
+                 0px -4px 0 #000,  0px  4px 0 #000;
+        }
+
+        .btn-stroke {
+            color: #fff;
+            text-shadow: 
+                -2px -2px 0 #000,  2px -2px 0 #000, 
+                -2px  2px 0 #000,  2px  2px 0 #000,
+                 0px  3px 0 #000;
+        }
+
+        /* === 1. КІРУ МӘЗІРІ === */
+        #start-screen { 
+            position: absolute; width: 100%; height: 100%; 
+            background: radial-gradient(circle, #2a0845 0%, #140426 100%); 
+            display: flex; justify-content: center; align-items: center; flex-direction: column; z-index: 50; 
+        }
+        #start-screen h1 { font-size: 65px; color: #ffcc00; margin: 0 0 5px 0; letter-spacing: 2px; }
+        #nickname-input { padding: 16px 25px; font-size: 26px; border-radius: 14px; border: 5px solid #000; outline: none; text-align: center; width: 320px; background: #fff; box-shadow: inset 0 5px 0 rgba(0,0,0,0.2); color: #000; }
+        #start-btn { padding: 16px 60px; font-size: 26px; background: linear-gradient(to bottom, #56ff2a, #1bc400); border: 5px solid #000; border-radius: 14px; cursor: pointer; margin-top: 25px; box-shadow: 0 7px 0 #147000, 0 10px 0 #000; transform: skewX(-6deg); }
+        
+        /* === 2. БАСТЫ МӘЗІР === */
+        #game-menu {
+            position: absolute; width: 100%; height: 100%; display: none; z-index: 20; pointer-events: none;
+            background: radial-gradient(circle at center, rgba(27, 196, 0, 0.05) 0%, rgba(11,2,20,0.7) 80%);
+        }
+        .ui-element { pointer-events: auto; transition: transform 0.1s ease; }
+        .ui-element:hover { transform: scale(1.01); }
+        .ui-element:active { transform: scale(0.99); }
+
+        /* 👤 ПРОФИЛЬ СЕКЦИЯСЫ */
+        .profile-section { position: absolute; top: 20px; left: 25px; display: flex; align-items: stretch; gap: 15px; }
+        .avatar-container { position: relative; width: 110px; height: 90px; background: #2e2d38; border: 5px solid #141419; border-radius: 12px; transform: skewX(-10deg); box-shadow: 0 7px 0 rgba(0, 0, 0, 0.4); overflow: visible; cursor: pointer; display: flex; justify-content: center; align-items: center; z-index: 5; }
+        .avatar-robot { font-size: 52px; margin-top: -15px; transform: skewX(10deg); }
+        .avatar-name-plate { position: absolute; bottom: -5px; left: -2px; width: 105%; background: #000000; border: 4px solid #141419; border-radius: 6px; padding: 3px 0; text-align: center; z-index: 10; }
+        .avatar-inner-name { font-size: 14px; color: #fff; font-weight: bold; transform: skewX(10deg); letter-spacing: 0.8px; }
+
+        .trophy-container-new { position: relative; width: 290px; height: 90px; background: #41404c; border: 5px solid #141419; border-radius: 12px; transform: skewX(-10deg); box-shadow: 0 7px 0 rgba(0, 0, 0, 0.4); padding: 8px 15px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; z-index: 4; }
+        .trophy-count-box { display: flex; align-items: center; justify-content: center; gap: 8px; transform: skewX(10deg); margin-top: 2px; width: 100%; }
+        .trophy-count-box span { font-size: 28px; font-weight: 900; color: #ffcc00; letter-spacing: 0.5px; }
+        .progress-wrapper { position: relative; width: 90%; display: flex; align-items: center; margin-bottom: 5px; }
+        .trophy-progress-bar { width: 100%; height: 20px; background: #23222b; border: 3.5px solid #141419; border-radius: 5px; overflow: hidden; }
+        .trophy-progress-fill { width: 65%; height: 100%; background: linear-gradient(to bottom, #b3a6ff, #7a69e6); border-radius: 2px; }
+        .sticker-badge-absolute { position: absolute; right: -20px; top: 50%; transform: translateY(-50%) skewX(10deg); display: flex; flex-direction: column; align-items: center; z-index: 15; }
+        .sticker-box { font-size: 38px; filter: drop-shadow(0px 3px 0px rgba(0,0,0,0.5)); line-height: 1; }
+        .sticker-rank-text { font-size: 12px; color: #ffffff; font-weight: 900; margin-top: -4px; background: #141419; padding: 1px 4px; border-radius: 3px; }
+
+        /* 💰 ВАЛЮТА СЕКЦИЯСЫ */
+        .currency-section { position: absolute; top: 20px; right: 25px; display: flex; align-items: center; gap: 10px; transform: none; }
+        .capsule { background: #000000; border: none; border-radius: 0px; height: 38px; display: flex; align-items: center; padding: 0 15px; gap: 10px; font-size: 20px; box-shadow: none; }
+        .star-color { color: #fff; } .coin-color { color: #fff; } .gem-color { color: #fff; }
+        .capsule span:first-child { font-size: 22px; }
+
+        /* 🛍️ СОЛ ЖАҚ ПАНЕЛЬ (БАТЫРМА СТИЛЬДЕРІ) */
+        .left-panel { 
+            position: absolute; 
+            top: 25%; 
+            left: 25px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 22px; 
+            transform: skewX(-7deg); 
+        }
+
+        .brawl-btn-l { 
+            width: 140px; 
+            height: 90px; 
+            border: 4.5px solid #000000; 
+            border-radius: 8px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: flex-end; 
+            align-items: center; 
+            padding-bottom: 8px; 
+            position: relative; 
+            cursor: pointer;
+        }
+
+        .b-shop { 
+            background: linear-gradient(to bottom, #f3b627 0%, #e19016 100%); 
+            box-shadow: 0 6px 0 #7e4d05, 0 6px 0 #000; 
+        }
+
+        .b-brawlers { 
+            background: linear-gradient(to bottom, #2a2d36 0%, #1d1f26 100%); 
+            box-shadow: 0 6px 0 #111217, 0 6px 0 #000;
+        }
+
+        .btn-icon { font-size: 34px; position: absolute; top: 6px; transform: scale(1.1); }
+        .badge-text { font-size: 16px; font-weight: 900; letter-spacing: 0.5px; }
+
+        .badge-green { 
+            position: absolute; 
+            top: -12px; 
+            right: -15px; 
+            background: linear-gradient(to bottom, #6be912, #3f9e05); 
+            border: 3.5px solid #000000; 
+            padding: 2px 14px 2px 8px; 
+            font-size: 12px; 
+            color: #fff;
+            font-weight: bold;
+            clip-path: polygon(0% 0%, 100% 0%, 85% 50%, 100% 100%, 0% 100%);
+            box-shadow: 0 3px 0 rgba(0,0,0,0.3);
+        }
+
+        .badge-red-circle {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(to bottom, #ff4136, #c01a12);
+            border: 3.5px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 15px;
+            color: #fff;
+            font-weight: 900;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.4);
+            transform: skewX(7deg);
+        }
+
+        /* ОҢ ЖАҚ ПАНЕЛЬ ЖӘНЕ БАТЫРМАЛАР */
+        .right-panel { position: absolute; top: 35%; right: 25px; display: flex; flex-direction: column; gap: 20px; transform: skewX(-6deg); }
+        .brawl-btn-r { width: 85px; height: 75px; background: linear-gradient(to bottom, #a1a1a1, #444); border: 4.5px solid #000; border-radius: 14px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 6px; box-shadow: 0 5px 0 #000; cursor: pointer; font-size: 26px; }
+
+        .bottom-left-panel { position: absolute; bottom: 25px; left: 25px; display: flex; align-items: flex-end; gap: 16px; transform: skewX(-6deg); }
+        .brawl-pass { width: 130px; height: 90px; background: repeating-linear-gradient(45deg, #ffcc00, #ffcc00 12px, #000 12px, #000 24px); border: 5px solid #000; border-radius: 16px; display: flex; justify-content: center; align-items: center; box-shadow: 0 7px 0 #000; cursor: pointer; }
+        .pass-badge { background: #ff2222; border: 2.5px solid #000; padding: 4px 8px; border-radius: 8px; font-size: 11px; transform: rotate(-6deg); text-align: center; box-shadow: 0 3px 0 #000; }
+
+        .bottom-right-panel { position: absolute; bottom: 25px; right: 25px; display: flex; flex-direction: column; gap: 12px; width: 320px; transform: skewX(-6deg); }
+        .mode-selector { width: 100%; background: linear-gradient(to bottom, #444, #1c1c1c); border: 5px solid #000; border-radius: 18px; padding: 10px; display: flex; align-items: center; gap: 12px; box-shadow: 0 6px 0 rgba(0,0,0,0.5); cursor: pointer; }
+        .mode-icon { width: 50px; height: 50px; background: #ff3b30; border: 4px solid #000; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; box-shadow: 0 3px 0 #000; }
+        .mode-text-container { display: flex; flex-direction: column; flex-grow: 1; }
+        .m-title { font-size: 18px; color: #fff; }
+        .m-map { font-size: 14px; color: #56ff2a; }
+        
+        @keyframes playPulse {
+            0% { transform: skewX(-6deg) scale(1); }
+            50% { transform: skewX(-6deg) scale(1.03); }
+            100% { transform: skewX(-6deg) scale(1); }
+        }
+        #play-btn { 
+            width: 100%; height: 85px; font-size: 42px; font-style: italic; font-weight: 900;
+            background: linear-gradient(to bottom, #fffb00 0%, #ffc500 45%, #ff6600 100%); 
+            color: #fff; border: 6px solid #000; border-radius: 18px; 
+            box-shadow: 0 9px 0 #b34a00, 0 14px 0 #000; cursor: pointer;
+            animation: playPulse 1.6s infinite ease-in-out;
+        }
+        #play-btn:active { transform: skewX(-6deg) translateY(6px); box-shadow: 0 3px 0 #b34a00, 0 8px 0 #000; }
+
+        /* === 3. ОЙЫН ІШІНДЕГІ ИНТЕРФЕЙСТЕР === */
+        #ui { position: absolute; top: 15px; left: 15px; color: white; z-index: 10; pointer-events: none; display: none; }
+        #score { font-size: 28px; font-weight: bold; }
+        
+        #player-floating-ui { position: absolute; transform: translate(-50%, -100%); display: none; flex-direction: column; align-items: center; pointer-events: none; z-index: 10; }
+        #player-name { color: #32ff00; font-size: 18px; text-shadow: 2px 2px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000; margin-bottom: 2px; }
+        
+        #hp-text { font-size: 13px; color: white; font-weight: 900; text-shadow: -1.8px -1.8px 0 #000, 1.8px -1.8px 0 #000, -1.8px 1.8px 0 #000, 1.8px 1.8px 0 #000; margin-bottom: -7px; z-index: 2; }
+        #hp-bar-container { width: 70px; height: 11px; background-color: #1a1a1a; border: 2px solid #000; border-radius: 5px; position: relative; overflow: hidden; box-shadow: 0px 2px 4px rgba(0,0,0,0.5); } 
+        #hp-bar-fill { width: 100%; height: 100%; background: linear-gradient(to bottom, #56ff2a, #20b300); }
+        
+        #ammo-container { display: flex; gap: 3.5px; margin-top: 2px; } 
+        .ammo-slot { width: 21px; height: 7.5px; background: linear-gradient(to bottom, #ff9900, #ff5500); border: 1.8px solid #000; border-radius: 2.5px; } 
+
+        .enemy-floating-ui { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 9; }
+        .enemy-hp-text { font-size: 12px; color: white; font-weight: 900; text-shadow: -1.8px -1.8px 0 #000, 1.8px -1.8px 0 #000, -1.8px 1.8px 0 #000, 1.8px 1.8px 0 #000; margin-bottom: -7px; z-index: 2; }
+        .enemy-hp-container { width: 55px; height: 9px; background-color: #1a1a1a; border: 1.8px solid #000; border-radius: 3px; position: relative; overflow: hidden; }
+        .enemy-hp-fill { width: 100%; height: 100%; background: linear-gradient(to bottom, #ff3333, #b30000); }
+
+        .damage-popup {
+            position: absolute; font-size: 19px; font-weight: 900; color: #ffffff; pointer-events: none; z-index: 15;
+            text-shadow: -1.8px -1.8px 0 #000, 1.8px -1.8px 0 #000, -1.8px 1.8px 0 #000, 1.8px 1.8px 0 #000;
+            animation: damageFloatAnim 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes damageFloatAnim {
+            0% { transform: translate(-50%, -50%) scale(0.7); opacity: 1; }
+            50% { transform: translate(-50%, -100%) scale(1.15); opacity: 1; }
+            100% { transform: translate(-50%, -140%) scale(0.85); opacity: 0; }
+        }
+
+        #aim-cursor { position: absolute; width: 30px; height: 30px; border: 3px solid rgba(255, 0, 0, 0.5); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 5; display: none; }
+        #aim-cursor::after { content: ''; position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; background: red; border-radius: 50%; transform: translate(-50%, -50%); }
+        
+        #game-over { position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; flex-direction: column; z-index: 40; }
+        #game-over h1 { font-size: 65px; color: #ff3333; margin-bottom: 25px; letter-spacing: 2px; }
+        #restart-btn { padding: 16px 52px; font-size: 28px; background: linear-gradient(to bottom, #fffb00 0%, #ffc500 45%, #ff8800 100%); border: 5px solid #000; border-radius: 16px; cursor: pointer; box-shadow: 0 8px 0 #b35900, 0 13px 0 #000; transform: skewX(-6deg); }
+    </style>
+    <!-- Three.js кітапханалары -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fflate@0.7.4/umd/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
+</head>
+<body>
+
+    <div id="start-screen">
+        <h1 class="brawl-stroke">BRAWL STARS</h1>
+        <input type="text" id="nickname-input" value="AKTAN" maxlength="12">
+        <button id="start-btn" class="btn-stroke">КІРУ</button>
+    </div>
+
+    <div id="game-menu">
+        <div class="profile-section">
+            <div class="avatar-container ui-element">
+                <div class="avatar-robot">🤖</div>
+                <div class="avatar-name-plate">
+                    <div id="avatar-name-text" class="avatar-inner-name">AKTAN</div>
+                </div>
+            </div>
+
+            <div class="trophy-container-new ui-element">
+                <div class="trophy-count-box"><span class="brawl-stroke">🏆 1374</span></div>
+                <div class="progress-wrapper">
+                    <div class="trophy-progress-bar"><div class="trophy-progress-fill"></div></div>
+                    <div class="sticker-badge-absolute">
+                        <div class="sticker-box">🔮</div>
+                        <div class="sticker-rank-text">III</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="currency-section">
+            <div class="capsule star-color"><span>⭐</span> 450</div>
+            <div class="capsule coin-color"><span>🪙</span> 3286</div>
+            <div class="capsule gem-color"><span>💎</span> 47</div>
+        </div>
+
+        <!-- 🛍️ СОЛ ЖАҚ МӘЗІР -->
+        <div class="left-panel">
+            <div class="brawl-btn-l b-shop ui-element">
+                <span class="btn-icon">🎪</span>
+                <div class="badge-green">FREE</div>
+                <div class="badge-text brawl-stroke">SHOP</div>
+            </div>
+            <div class="brawl-btn-l b-brawlers ui-element">
+                <span class="btn-icon">🎴</span>
+                <div class="badge-red-circle">3</div>
+                <div class="badge-text brawl-stroke">BRAWLERS</div>
+            </div>
+        </div>
+
+        <div class="right-panel"><div class="brawl-btn-r ui-element">👥</div></div>
+        <div class="bottom-left-panel"><div class="brawl-pass ui-element"><div class="pass-badge brawl-stroke">BRAWL<br>PASS</div></div></div>
+
+        <div class="bottom-right-panel">
+            <div class="mode-selector ui-element">
+                <div class="mode-icon">💀</div>
+                <div class="mode-text-container">
+                    <div class="m-title brawl-stroke">SOLO SHOWDOWN</div>
+                    <div class="m-map brawl-stroke">FEAST OR FAMINE</div>
+                </div>
+            </div>
+            <button id="play-btn" class="btn-stroke ui-element">PLAY</button>
+        </div>
+    </div>
+
+    <div id="player-floating-ui">
+        <div id="player-name">AKTAN</div>
+        <div id="hp-text">6900</div> 
+        <div id="hp-bar-container"><div id="hp-bar-fill"></div></div>
+        <div id="ammo-container"><div class="ammo-slot"></div><div class="ammo-slot"></div><div class="ammo-slot"></div></div>
+    </div>
+    <div id="ui"><div id="score" class="brawl-stroke">Ұпай: 0</div></div>
+    <div id="aim-cursor"></div>
+    <div id="game-over">
+        <h1 class="brawl-stroke">ЖЕҢІЛІС!</h1>
+        <button id="restart-btn" onclick="location.reload()" class="btn-stroke">Қайта ойнау</button>
+    </div>
+
+    <script>
+        let isGameStarted = false; let isGameOver = false; let score = 0; let maxHealth = 6900; let health = maxHealth; let lastActionTime = performance.now(); let ammo = 3; const maxAmmo = 3; let lastReloadTime = performance.now(); const reloadSpeed = 1200;
+        
+        const scene = new THREE.Scene(); 
+        scene.background = new THREE.Color(0x15261b);
+        
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000); 
+        camera.position.set(0, 2.5, 6.2); 
+        camera.lookAt(0, 1.0, 0);
+        
+        const renderer = new THREE.WebGLRenderer({ antialias: true }); 
+        renderer.setSize(window.innerWidth, window.innerHeight); 
+        renderer.shadowMap.enabled = true; 
+        document.body.appendChild(renderer.domElement);
+        
+        // 💡 МОДЕЛЬДІ АНЫҚ КӨРСЕТУ ҮШІН ЖАРЫҚТЫ КҮШЕЙТТІК
+        const ambientLight = new THREE.AmbientLight(0xffffff, 1.2); 
+        scene.add(ambientLight);
+        
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.0); 
+        dirLight.position.set(5, 15, 8); 
+        dirLight.castShadow = true; 
+        scene.add(dirLight);
+
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshLambertMaterial({ color: 0x1e3d2f })); 
+        ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+        
+        const raycastPlane = new THREE.Mesh(new THREE.PlaneGeometry(100, 100), new THREE.MeshBasicMaterial({visible: false})); 
+        raycastPlane.rotation.x = -Math.PI / 2; scene.add(raycastPlane);
+        
+        const player = new THREE.Group(); 
+        player.position.set(0, 0, 0); 
+        scene.add(player);
+
+        const spreadAngle = Math.PI / 3.5; 
+        const coneGeo = new THREE.RingGeometry(0.3, 7, 32, 1, -Math.PI / 2 - spreadAngle / 2, spreadAngle); 
+        const coneMat = new THREE.MeshBasicMaterial({ color: 0x00d2ff, opacity: 0.3, transparent: true, side: THREE.DoubleSide }); 
+        const aimCone = new THREE.Mesh(coneGeo, coneMat); aimCone.rotation.x = -Math.PI / 2; aimCone.position.y = 0.03; player.add(aimCone);
+        
+        // 🦸 ПЕРСОНАЖДЫ (FBX) ҚАЙТА ЖҮКТЕУ ЖӘНЕ МАТЕРИАЛДАРЫН ОҢТАЙЛАНДЫРУ
+        const fbxLoader = new THREE.FBXLoader();
+        fbxLoader.load('T-Pose (3).fbx', (fbx) => {
+            fbx.scale.setScalar(0.18); // Егер модель тым үлкен не кіші болса, осы жерден реттеледі
+            fbx.position.set(0, 0.8, -0.7);
+            
+            fbx.traverse((child) => { 
+                if (child.isMesh) { 
+                    child.castShadow = true; 
+                    child.receiveShadow = true;
+                    // Материал қап-қара болып көрінбеуі үшін жарыққа бейімдейміз
+                    if(child.material) {
+                        child.material.roughness = 0.4;
+                        child.material.metalness = 0.1;
+                    }
+                } 
+            });
+            player.add(fbx);
+            console.log("Кейіпкер сәтті жүктелді!");
+        }, (xhr) => {
+            console.log((xhr.loaded / xhr.total * 100) + '% жүктелді');
+        }, (error) => {
+            console.error("Модель жүктеуде қате шықты: ", error);
+        });
+        
+        function updateAmmoUI() { const slots = document.querySelectorAll('.ammo-slot'); slots.forEach((slot, index) => { slot.style.background = (index < ammo) ? 'linear-gradient(to bottom, #ff9900, #ff5500)' : '#444'; }); }
+        function updatePlayerHPUI() { const hpPercentage = Math.max(0, (health / maxHealth) * 100); document.getElementById('hp-bar-fill').style.width = hpPercentage + '%'; document.getElementById('hp-text').innerText = Math.round(Math.max(0, health)); }
+        function createDamagePopup(x, y, amount) { const popup = document.createElement('div'); popup.className = 'damage-popup'; popup.innerText = amount; popup.style.left = x + 'px'; popup.style.top = y + 'px'; document.body.appendChild(popup); setTimeout(() => { if(popup.parentNode) popup.parentNode.removeChild(popup); }, 550); }
+        
+        const keys = { w: false, a: false, s: false, d: false }; const raycaster = new THREE.Raycaster(); const mouse = new THREE.Vector2(); let targetPoint = new THREE.Vector3();
+        window.addEventListener('keydown', e => { if(keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = true; });
+        window.addEventListener('keyup', e => { if(keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = false; });
+        window.addEventListener('mousemove', e => { if (!isGameStarted || isGameOver) return; document.getElementById('aim-cursor').style.left = e.clientX + 'px'; document.getElementById('aim-cursor').style.top = e.clientY + 'px'; mouse.x = (e.clientX / window.innerWidth) * 2 - 1; mouse.y = -(e.clientY / window.innerHeight) * 2 + 1; raycaster.setFromCamera(mouse, camera); const intersects = raycaster.intersectObject(raycastPlane); if(intersects.length > 0) { targetPoint = intersects[0].point; player.lookAt(targetPoint.x, player.position.y, targetPoint.z); } });
+        
+        const bullets = [];
+        window.addEventListener('mousedown', e => { if (e.button === 0 && isGameStarted && !isGameOver) { if (ammo > 0) { ammo--; updateAmmoUI(); lastReloadTime = performance.now(); lastActionTime = performance.now(); const baseDir = new THREE.Vector3().subVectors(targetPoint, player.position).setY(0).normalize(); const bulletCount = 5; const startAngle = -spreadAngle / 2; const angleStep = spreadAngle / (bulletCount - 1); for (let i = 0; i < bulletCount; i++) { const bulletDir = baseDir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), startAngle + (i * angleStep)); const bullet = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffcc00 })); bullet.position.copy(player.position).setY(0.7); bullets.push({ mesh: bullet, dir: bulletDir, speed: 0.6, damage: Math.floor(720 + Math.random() * 240), startPos: player.position.clone() }); scene.add(bullet); } } } });
+        const enemies = [];
+        function spawnEnemy() { if (!isGameStarted || isGameOver) return; const enemy = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 1.4, 16), new THREE.MeshLambertMaterial({ color: 0xff3333 })); const angle = Math.random() * Math.PI * 2; enemy.position.set(Math.cos(angle) * 18, 0.7, Math.sin(angle) * 18); enemy.castShadow = true; const enemyUI = document.createElement('div'); enemyUI.className = 'enemy-floating-ui'; enemyUI.innerHTML = `<div class="enemy-hp-text">4000</div><div class="enemy-hp-container"><div class="enemy-hp-fill" style="width: 100%;"></div></div>`; document.body.appendChild(enemyUI); enemies.push({ mesh: enemy, speed: 0.06 + Math.random() * 0.02, hp: 4000, maxHp: 4000, ui: enemyUI, lastAttackTime: 0 }); scene.add(enemy); setTimeout(spawnEnemy, 3000 - Math.min(score * 5, 1500)); }
+        
+        function animate() {
+            requestAnimationFrame(animate); const currentTime = performance.now();
+            if (!isGameStarted || isGameOver) { player.rotation.y = Math.sin(currentTime * 0.001) * 0.2; renderer.render(scene, camera); return; }
+            if (ammo < maxAmmo && currentTime - lastReloadTime > reloadSpeed) { ammo++; updateAmmoUI(); lastReloadTime = currentTime; }
+            if (health < maxHealth && (currentTime - lastActionTime > 3000)) { health += 15; if (health > maxHealth) health = maxHealth; updatePlayerHPUI(); }
+            const moveSpeed = 0.15;
+            if (keys.w && player.position.z > -19) player.position.z -= moveSpeed; if (keys.s && player.position.z < 19) player.position.z += moveSpeed; if (keys.a && player.position.x > -19) player.position.x -= moveSpeed; if (keys.d && player.position.x < 19) player.position.x += moveSpeed;
+            camera.position.x += (player.position.x - camera.position.x) * 0.1; camera.position.z += (player.position.z + 10 - camera.position.z) * 0.1;
+            const tempV = new THREE.Vector3(); player.getWorldPosition(tempV); tempV.y += 2.4; tempV.project(camera); const floatingUI = document.getElementById('player-floating-ui'); floatingUI.style.left = `${(tempV.x * .5 + .5) * window.innerWidth}px`; floatingUI.style.top = `${(tempV.y * -.5 + .5) * window.innerHeight}px`;
+            enemies.forEach(e => { e.mesh.getWorldPosition(tempV); tempV.y += 1.3; tempV.project(camera); e.ui.style.left = `${(tempV.x * .5 + .5) * window.innerWidth}px`; e.ui.style.top = `${(tempV.y * -.5 + .5) * window.innerHeight}px`; });
+            for (let i = bullets.length - 1; i >= 0; i--) { const b = bullets[i]; b.mesh.position.addScaledVector(b.dir, b.speed); if (b.mesh.position.distanceTo(b.startPos) >= 7) { scene.remove(b.mesh); bullets.splice(i, 1); continue; } for (let j = enemies.length - 1; j >= 0; j--) { const e = enemies[j]; if (b.mesh.position.distanceTo(e.mesh.position) < 0.9) { e.hp -= b.damage; e.ui.querySelector('.enemy-hp-fill').style.width = (e.hp / e.maxHp * 100) + '%'; e.ui.querySelector('.enemy-hp-text').innerText = Math.max(0, e.hp); const damageV = new THREE.Vector3(); e.mesh.getWorldPosition(damageV); damageV.y += 0.9; damageV.project(camera); createDamagePopup((damageV.x * .5 + .5) * window.innerWidth, (damageV.y * -.5 + .5) * window.innerHeight, b.damage); scene.remove(b.mesh); bullets.splice(i, 1); if (e.hp <= 0) { if (e.ui.parentNode) e.ui.parentNode.removeChild(e.ui); scene.remove(e.mesh); enemies.splice(j, 1); score += 10; document.getElementById('score').innerText = 'Ұпай: ' + score; } break; } } }
+            for (let i = enemies.length - 1; i >= 0; i--) { const e = enemies[i]; e.mesh.lookAt(player.position); e.mesh.translateZ(e.speed); if (e.mesh.position.distanceTo(player.position) < 1.1) { if (currentTime - e.lastAttackTime > 1500) { health -= 500; e.lastAttackTime = currentTime; lastActionTime = currentTime; updatePlayerHPUI(); if (health <= 0) { isGameOver = true; document.getElementById('game-over').style.display = 'flex'; document.getElementById('player-floating-ui').style.display = 'none'; document.getElementById('aim-cursor').style.display = 'none'; enemies.forEach(en => { if (en.ui.parentNode) en.ui.parentNode.removeChild(en.ui); }); } } } }
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
+        document.getElementById('start-btn').addEventListener('click', () => { const nameInput = document.getElementById('nickname-input').value.trim(); if (nameInput !== "") { document.getElementById('avatar-name-text').innerText = nameInput; document.getElementById('player-name').innerText = nameInput; } document.getElementById('start-screen').style.display = 'none'; document.getElementById('game-menu').style.display = 'block'; });
+        document.getElementById('play-btn').addEventListener('click', () => { document.getElementById('game-menu').style.display = 'none'; document.getElementById('ui').style.display = 'block'; document.getElementById('player-floating-ui').style.display = 'flex'; document.getElementById('aim-cursor').style.display = 'block'; camera.position.set(0, 18, 10); camera.lookAt(0, 0, 0); player.rotation.y = 0; aimCone.visible = true; isGameStarted = true; updateAmmoUI(); updatePlayerHPUI(); setTimeout(spawnEnemy, 1000); });
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --white: #ffffff;
+    --primary: #555f6a;
+    --dark: #23242A;
+    --secondary: #005304;
+    --darck: #00000018;
+    --grin: #1b6500d1;
+}
+
+.derektr {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 0;
+    background-color: var(--white);
+    z-index: 1000;
+}
+
+.kihi_bahi {
+    display: flex;
+    align-items: center;
+    padding: 0px 13%;
+}
+
+.kihi_bahi .kolbahi {
+    display: inline-block;
+    list-style: none;
+    margin-right: 50px;
+}
+
+.kihi_bahi .kolbahi:first-child {
+    margin-right: auto;
+}
+
+.batrma {
+    text-decoration: none;
+    color: var(--dark);
+    transition: 0.3s ease-in-out;
+}
+
+.batrma:hover {
+    color: var(--secondary);
+}
+
+.lagatyp h3 {
+    width: 167px;
+}
+
+.boleg {
+    text-decoration: none;
+    color: var(--dark);
+    transition: 0.3s ease-in-out;
+}
+
+.batrma-2 {
+    color: var(--dark);
+}
+
+.ay {
+    font-size: 50px;
+    line-height: 1.8;
+}
+
+.cat {
+    color: var(--primary);
+    display: inline-block;
+    margin-top: -15px;
+}
+
+.ad {
+    background-color: var(--secondary);
+    color: var(--white);
+    display: inline-block;
+    margin-top: 10px;
+    border-radius: 10px;
+    padding: 20px 40px;
+    text-decoration: none;
+}
+
+.kiran {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 120px 13% 60px;
+}
+
+.kun {
+    width: 360px;
+}
+
+.im img {
+    width: 460px;
+    height: auto;
+    display: block;
+}
+
+.embeck {
+    width: 360px;
+}
+
+.embeck h2{
+    font-size: 30px;
+    line-height: 2.1;
+}
+
+.embeck p{
+    color: var(--primary);
+    display: inline-block;
+    margin-top: 17px;
+}
+
+.embeck a{
+    background-color: var(--secondary);
+    color: var(--white);
+    display: inline-block;
+    margin-top: 10px;
+    border-radius: 10px;
+    padding: 20px 40px;
+    text-decoration: none;
+}
+
+.div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 120px 13% 60px;
+}
+
+#asecey {
+    padding: 150px 190px;
+}
+
+.jumhilar {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.azamat h2 {
+    font-size: 28px;
+    margin-bottom: 40px;
+    width: 100%;
+    text-align: center;
+}
+
+.jumhilar {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.aziza, .arman, .aidana {
+    padding: 40px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--darck);
+}
+
+.aziza img, .arman img, .aidana img {
+    height: auto;
+    width: 120px;
+    margin-bottom: 15px;
+}
+
+.aziza h2, .arman h2, .aidana h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.aziza a, .arman a, .aidana a {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--grin);
+}
+
+
+
+.bas_aspaz {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.bast_jana h2 {
+    font-size: 28px;
+    margin-bottom: 40px;
+    width: 100%;
+    text-align: center;
+}
+
+.xsac1, .xsac2, .xsac3, .xsac4, .xsac5 {
+    padding: 40px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--darck);
+    position: relative;
+    max-width: 290px;
+}
+
+.saxa1, .saxa2, .saxa3, .saxa4, .saxa5 {
+    height: auto;
+    width: 120px;
+    margin-bottom: 15px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.xsac1 h2, .xsac2 h2, .xsac3 h2, .xsac4 h2, .xsac5 h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.jurek4, .jurek3, .jurek2, .jurek1, .jurek {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 15px;
+    color: var(--white);
+    background: var(--secondary);
+    border-radius: 20px 0;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    font-size: 28px;
+}
+
+
+
+#jberu {
+    padding: 150px 185px;
+}
+
+.saih6 {
+    background-color: #000000e0;
+    border-radius: 25px;
+    position: relative;
+    padding: 45px 40px;
+}
+
+.hcd5 h2, .hcd5 p, .hcd5 button {
+    color: var(--white);
+}
+
+.hcd5 button {
+    background-color: var(--secondary);
+    border: none;
+    padding: 20px 38px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    width: auto;
+    align-self: center;
+    position: absolute;
+    bottom: 51px;
+    right: 650px;
+}
+
+.hcd5 button:hover {
+    background: #005304ad;
+}
+
+.hcd5 {
+    max-width: 370px;
+}
+
+.hcd5 h2 {
+    font-size: 35px;
+    line-height: 1.6;
+}
+
+.hcd5 p {
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.saih6 img {
+    width: 550px;
+    position: absolute;
+    bottom: 1px;
+    right: 50px;
+}
+
+.hcd5 input {
+    width: 100%;
+    padding: 27px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+#sony {
+    padding: 0 185px;
+}
+
+.barlagy {
+    display: flex;
+    justify-content: space-between;
+}
+
+.s1, .s2, .s3, .s4 {
+    width: 238px;
+}
+
+.s1 h2, .s2 h2, .s3 h2, .s4 h2 {
+    font-size: 21px;
+}
+
+.s1 p, .s2 a, .s3 a {
+    color: var(--primary);
+}
+
+.s4 a {
+    color: #000000;
+}
+
+.s2 a, .s3 a {
+    line-height: 2.6;
+    display: flex;
+    flex-direction: column;
+}
+
+.s1 p {
+    line-height: 2.1;
+}
+
+.s4 a {
+    margin-right: 30px;
+}
+
+.klj {
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
